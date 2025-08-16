@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DeepSeek-inspired design system with dark theme and purple accents */
+
+@layer base {
+  :root {
+    /* Dark theme colors */
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --chat-background: 222 45% 6%;
+    --chat-header: 222 45% 8%;
+    
+    --card: 222 40% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Purple accent colors for DeepSeek theme */
+    --primary: 270 70% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-hover: 270 70% 65%;
+
+    --secondary: 222 40% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-hover: 222 40% 15%;
+
+    --muted: 222 40% 10%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 270 50% 50%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 40% 15%;
+    --input: 222 40% 12%;
+    --ring: 270 70% 60%;
+
+    /* Chat-specific colors */
+    --user-message: 270 70% 60%;
+    --ai-message: 222 40% 12%;
+    --typing-indicator: 270 50% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(270 70% 60%), hsl(280 60% 65%));
+    --gradient-background: linear-gradient(180deg, hsl(222 47% 5%), hsl(222 45% 8%));
+    --gradient-card: linear-gradient(145deg, hsl(222 40% 8%), hsl(222 35% 10%));
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --chat-background: 222 45% 6%;
+    --chat-header: 222 45% 8%;
+    
+    --card: 222 40% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 270 70% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-hover: 270 70% 65%;
+
+    --secondary: 222 40% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-hover: 222 40% 15%;
+
+    --muted: 222 40% 10%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 270 50% 50%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 40% 15%;
+    --input: 222 40% 12%;
+    --ring: 270 70% 60%;
+
+    --user-message: 270 70% 60%;
+    --ai-message: 222 40% 12%;
+    --typing-indicator: 270 50% 50%;
+
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 270 70% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 222 40% 8%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 40% 12%;
+    --sidebar-ring: 270 70% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(270 70% 60%), hsl(280 60% 65%));
+    --gradient-background: linear-gradient(180deg, hsl(222 47% 5%), hsl(222 45% 8%));
+    --gradient-card: linear-gradient(145deg, hsl(222 40% 8%), hsl(222 35% 10%));
+  }
+
+  /* Light theme */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --chat-background: 0 0% 98%;
+    --chat-header: 0 0% 96%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 270 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 270 70% 55%;
+
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --secondary-hover: 210 40% 90%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 270 50% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 270 70% 50%;
+
+    --user-message: 270 70% 50%;
+    --ai-message: 210 40% 96%;
+    --typing-indicator: 270 50% 50%;
+
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 270 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 270 70% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(270 70% 50%), hsl(280 60% 55%));
+    --gradient-background: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 98%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(0 0% 96%));
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+  @apply bg-background text-foreground;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Chat message animations */
+  .message-enter {
+    @apply opacity-0 translate-y-4;
+    animation: message-slide-in 0.3s ease-out forwards;
+  }
+
+  .typing-dots {
+    @apply inline-flex space-x-1;
+  }
+
+  .typing-dots span {
+    @apply w-2 h-2 bg-typing-indicator rounded-full;
+    animation: typing-pulse 1.4s infinite ease-in-out;
+  }
+
+  .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+  /* Topic button hover effects */
+  .topic-button {
+    @apply transition-all duration-200 ease-in-out;
+    @apply hover:scale-105 hover:shadow-lg;
+    background: var(--gradient-card);
+  }
+
+  /* Chat bubble styles */
+  .user-bubble {
+    background: var(--gradient-primary);
+    @apply shadow-lg;
+  }
+
+  .ai-bubble {
+    background: var(--gradient-card);
+    @apply border border-border shadow-md;
+  }
+
+  /* Scrollbar styling */
+  .chat-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-scroll::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  .chat-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--accent));
+    border-radius: 3px;
+  }
+
+  .chat-scroll::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+
+  /* Markdown table styling */
+  .prose table {
+    @apply border-collapse;
+  }
+  .prose thead th {
+    @apply bg-muted;
+  }
+}
+
+@keyframes message-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing-pulse {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Indeterminate progress animation for bottom loading bar */
+@keyframes progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(30%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

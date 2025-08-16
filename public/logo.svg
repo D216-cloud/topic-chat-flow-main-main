@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="deepak's chat logo">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect rx="128" ry="128" x="32" y="32" width="448" height="448" fill="url(#g)" filter="url(#shadow)"/>
+  <g fill="#fff" transform="translate(96 128)">
+    <path d="M256 0H64C28.7 0 0 28.7 0 64v96c0 35.3 28.7 64 64 64h64v48a8 8 0 0 0 12.8 6.4L220 224h36c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64z"/>
+  </g>
+</svg>
