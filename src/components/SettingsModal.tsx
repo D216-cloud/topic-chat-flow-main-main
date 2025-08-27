@@ -114,14 +114,30 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         });
       } else {
         const errorData = await response.json();
-        const apiMsg = errorData.error?.message || 'API key test failed';
+        // Try parsing JSON then fallback to text
+        let apiMsg = '';
+        try {
+          const parsed = await response.clone().json();
+          apiMsg = parsed.error?.message || (typeof parsed === 'string' ? parsed : JSON.stringify(parsed));
+        } catch (j) {
+          try {
+            apiMsg = await response.clone().text();
+          } catch (t) {
+            apiMsg = 'API key test failed';
+          }
+        }
+
         let friendly = apiMsg;
-        if (/user\s+not\s+found/i.test(apiMsg)) {
+        if (/No endpoints found matching your data policy/i.test(apiMsg) || /data policy \(Training\)/i.test(apiMsg)) {
+          friendly = 'OpenRouter: No endpoints found for your data policy (Training). See https://openrouter.ai/settings/privacy to enable the correct data policy.';
+        } else if (/user\s+not\s+found/i.test(apiMsg)) {
           friendly = 'OpenRouter: user not found. Verify your API key and account access to the model.';
         } else if (/unauthorized|invalid api key/i.test(apiMsg)) {
           friendly = 'OpenRouter: invalid API key.';
         } else if (/insufficient|quota|limit|free/i.test(apiMsg)) {
           friendly = 'OpenRouter: quota/limit reached for this key/model.';
+        } else if (apiMsg.trim()) {
+          friendly = apiMsg;
         }
         throw new Error(friendly);
       }

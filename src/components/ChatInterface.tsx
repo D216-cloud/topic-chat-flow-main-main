@@ -206,20 +206,34 @@ export const ChatInterface: React.FC = () => {
     if (!response.ok) {
       let errorMessage = `API Error: ${response.status}`;
       try {
-        const errorData = await response.json();
-        const apiMsg = errorData.error?.message || '';
-        // Friendlier hints for common issues
-        if (/user\s+not\s+found/i.test(apiMsg)) {
+        // Try JSON first, then fallback to text for servers that return plain text/HTML
+        let apiMsg = '';
+        try {
+          const errorData = await response.clone().json();
+          apiMsg = errorData.error?.message || (typeof errorData === 'string' ? errorData : JSON.stringify(errorData));
+        } catch (jsonErr) {
+          try {
+            const text = await response.clone().text();
+            apiMsg = text || '';
+          } catch (textErr) {
+            apiMsg = '';
+          }
+        }
+
+        // Friendlier hints for common issues (check text or json message)
+        if (/No endpoints found matching your data policy/i.test(apiMsg) || /data policy \(Training\)/i.test(apiMsg)) {
+          errorMessage = 'OpenRouter: No endpoints found for your data policy (Training). Visit https://openrouter.ai/settings/privacy and enable the proper data policy for this model.';
+        } else if (/user\s+not\s+found/i.test(apiMsg)) {
           errorMessage = 'OpenRouter: user not found. Make sure your API key is valid and has access to the selected model.';
         } else if (/insufficient|quota|limit|free/i.test(apiMsg)) {
           errorMessage = 'OpenRouter: quota/limit issue. The free model may be rate-limited; try again later or use a different key/model.';
         } else if (/unauthorized|invalid api key/i.test(apiMsg)) {
           errorMessage = 'OpenRouter: invalid API key. Double-check your key in settings.';
-        } else {
-          errorMessage = apiMsg || errorMessage;
+        } else if (apiMsg.trim()) {
+          errorMessage = apiMsg;
         }
       } catch (e) {
-        /* ignore parse error */
+        /* ignore parse/read errors */
       }
       throw new Error(errorMessage);
     }
